@@ -62,6 +62,11 @@ final class ClienteHttp {
             conexao.setConnectTimeout(TEMPO_CONEXAO_MS);
             conexao.setReadTimeout(TEMPO_LEITURA_MS);
             conexao.setRequestProperty("Accept", "application/json");
+            // Uma conexão nova por chamada. Reaproveitar a conexão da chamada anterior fazia o POST do
+            // fim da partida falhar ("unexpected end of stream") quando ela tinha ficado parada durante
+            // a partida e o servidor ou um proxy já a tinha fechado. O GET é repetido sozinho pelo
+            // Android nesse caso; o POST não.
+            conexao.setRequestProperty("Connection", "close");
 
             if (corpoJson != null) {
                 byte[] bytes = corpoJson.getBytes(StandardCharsets.UTF_8);

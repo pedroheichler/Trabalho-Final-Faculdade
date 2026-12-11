@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Estrela comum: +10 pontos -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:pathData="M1,25 a23,23 0 1,0 46,0 a23,23 0 1,0 -46,0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="24" android:centerY="25" android:gradientRadius="23">
+                <item android:offset="0" android:color="#66FFE082" />
+                <item android:offset="1" android:color="#00FFE082" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M24,6.5 L29.05,18.54 L42.07,19.63 L32.18,28.16 L35.17,40.87 L24,34.1 L12.83,40.87 L15.82,28.16 L5.93,19.63 L18.95,18.54 Z" android:strokeColor="#FFFF8F00" android:strokeWidth="2" android:strokeLineJoin="round">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="24" android:startY="6" android:endX="24" android:endY="44">
+                <item android:offset="0" android:color="#FFFFF59D" />
+                <item android:offset="1" android:color="#FFFFB300" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M24,17.5 L26.12,22.59 L31.61,23.03 L27.42,26.61 L28.7,31.97 L24,29.1 L19.3,31.97 L20.58,26.61 L16.39,23.03 L21.88,22.59 Z" android:fillColor="#55FFFFFF" />
+    <path android:pathData="M17.3,19.5 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 Z" android:fillColor="#CCFFFFFF" />
+</vector>

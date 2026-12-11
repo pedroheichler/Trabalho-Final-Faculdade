@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Base.Theme.CacaEstrelas" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/amarelo_estrela</item>
+        <item name="colorOnPrimary">@color/texto_sobre_amarelo</item>
+        <item name="colorPrimaryContainer">#FF4A3A00</item>
+        <item name="colorOnPrimaryContainer">@color/amarelo_claro</item>
+        <item name="colorSecondary">@color/ciano</item>
+        <item name="colorOnSecondary">#FF00363D</item>
+        <item name="colorSecondaryContainer">#FF1E3F6E</item>
+        <item name="colorOnSecondaryContainer">#FFD6E6FF</item>
+        <item name="colorTertiary">@color/laranja_dourada</item>
+        <item name="colorError">@color/vermelho</item>
+        <item name="colorOnError">#FF3B0010</item>
+
+        <item name="android:colorBackground">@color/espaco_topo</item>
+        <item name="colorOnBackground">@color/texto_principal</item>
+        <item name="colorSurface">@color/superficie</item>
+        <item name="colorOnSurface">@color/texto_principal</item>
+        <item name="colorSurfaceVariant">@color/superficie_alta</item>
+        <item name="colorOnSurfaceVariant">@color/texto_secundario</item>
+        <item name="colorSurfaceContainerLowest">@color/espaco_topo</item>
+        <item name="colorSurfaceContainerLow">@color/superficie</item>
+        <item name="colorSurfaceContainer">@color/superficie</item>
+        <item name="colorSurfaceContainerHigh">@color/superficie_alta</item>
+        <item name="colorSurfaceContainerHighest">@color/superficie_mais_alta</item>
+        <item name="colorOutline">@color/contorno</item>
+        <item name="colorOutlineVariant">#FF2E3570</item>
+
+        <item name="android:windowBackground">@drawable/bg_espaco</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.CacaEstrelas.Dialogo</item>
+    </style>
+
+    <style name="Theme.CacaEstrelas" parent="Base.Theme.CacaEstrelas" />
+
+    <!-- Diálogos com cantos bem arredondados e botões em amarelo -->
+    <style name="ThemeOverlay.CacaEstrelas.Dialogo" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearanceCornerExtraLarge">@style/Forma.CacaEstrelas.Dialogo</item>
+        <item name="colorSurfaceContainerHigh">@color/superficie_alta</item>
+    </style>
+
+    <style name="Forma.CacaEstrelas.Dialogo" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+
+
+    <!-- Estilos de texto reutilizados -->
+    <style name="Texto.Rotulo" parent="">
+        <item name="android:textColor">@color/texto_secundario</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="Texto.Destaque" parent="">
+        <item name="android:textColor">@color/texto_principal</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+    </style>
+
+    <style name="Chip.Hud" parent="">
+        <item name="android:background">@drawable/bg_chip_hud</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:textColor">@color/texto_principal</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:drawablePadding">4dp</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+</resources>

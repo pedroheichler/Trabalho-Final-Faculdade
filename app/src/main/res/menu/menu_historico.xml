@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/menu_atualizar"
+        android:icon="@drawable/ic_atualizar"
+        android:title="@string/historico_menu_atualizar"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/menu_http"
+        android:icon="@drawable/ic_codigo"
+        android:title="@string/historico_menu_http"
+        app:showAsAction="ifRoom" />
+</menu>

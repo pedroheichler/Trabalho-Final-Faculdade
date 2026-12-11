@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+: a tela de abertura do sistema usa o fundo do céu e o ícone do jogo -->
+    <style name="Theme.CacaEstrelas" parent="Base.Theme.CacaEstrelas">
+        <item name="android:windowSplashScreenBackground">@color/espaco_topo</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    </style>
+</resources>

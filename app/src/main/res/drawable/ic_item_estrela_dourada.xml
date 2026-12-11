@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Estrela dourada (rara): +30 pontos -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:pathData="M1,25 a23,23 0 1,0 46,0 a23,23 0 1,0 -46,0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="24" android:centerY="25" android:gradientRadius="23">
+                <item android:offset="0" android:color="#99FFAB40" />
+                <item android:offset="1" android:color="#00FF6D00" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M24,6.5 L29.05,18.54 L42.07,19.63 L32.18,28.16 L35.17,40.87 L24,34.1 L12.83,40.87 L15.82,28.16 L5.93,19.63 L18.95,18.54 Z" android:strokeColor="#FFBF360C" android:strokeWidth="2" android:strokeLineJoin="round">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="24" android:startY="6" android:endX="24" android:endY="44">
+                <item android:offset="0" android:color="#FFFFE57F" />
+                <item android:offset="1" android:color="#FFFF6D00" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M24,16.5 L26.35,22.26 L32.56,22.72 L27.8,26.74 L29.29,32.78 L24,29.5 L18.71,32.78 L20.2,26.74 L15.44,22.72 L21.65,22.26 Z" android:fillColor="#66FFFFFF" />
+    <path android:pathData="M7.5,4.5 L8.39,8.11 L12,9 L8.39,9.89 L7.5,13.5 L6.61,9.89 L3,9 L6.61,8.11 Z" android:fillColor="#FFFFFFFF" />
+    <path android:pathData="M41,7.5 L41.69,10.31 L44.5,11 L41.69,11.69 L41,14.5 L40.31,11.69 L37.5,11 L40.31,10.31 Z" android:fillColor="#FFFFF9C4" />
+    <path android:pathData="M41.5,38 L42.09,40.41 L44.5,41 L42.09,41.59 L41.5,44 L40.91,41.59 L38.5,41 L40.91,40.41 Z" android:fillColor="#FFFFFFFF" />
+</vector>

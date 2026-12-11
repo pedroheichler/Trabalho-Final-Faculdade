@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    O servidor do trabalho roda no computador, em HTTP simples (sem TLS):
+    10.0.2.2 no emulador ou o IP do PC na rede local no celular.
+    A partir do Android 9 o HTTP sem criptografia é bloqueado por padrão, por isso é liberado aqui.
+-->
+<network-security-config xmlns:tools="http://schemas.android.com/tools">
+    <base-config
+        cleartextTrafficPermitted="true"
+        tools:ignore="InsecureBaseConfiguration" />
+</network-security-config>

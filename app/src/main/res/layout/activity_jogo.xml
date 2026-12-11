@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tela da partida: placar, tempo, vidas, grade 4x4 e camadas de efeitos -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_espaco"
+    android:clipChildren="false"
+    android:keepScreenOn="true"
+    tools:context=".ui.JogoActivity">
+
+    <br.com.cacaestrelas.ui.CampoEstrelasView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Linha 1: pausa, pontos e vidas -->
+    <ImageButton
+        android:id="@+id/btnPausar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/desc_pausar"
+        android:src="@drawable/ic_pause"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/texto_principal" />
+
+    <LinearLayout
+        android:id="@+id/painelPontos"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            style="@style/Texto.Rotulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/jogo_pontos" />
+
+        <TextView
+            android:id="@+id/txtPontos"
+            style="@style/Texto.Destaque"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:shadowColor="#88FFB300"
+            android:shadowRadius="16"
+            android:text="0"
+            android:textColor="@color/amarelo_estrela"
+            android:textSize="42sp"
+            tools:ignore="HardcodedText" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/painelVidas"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="14dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/imgVida1"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:contentDescription="@string/desc_vida"
+            android:src="@drawable/ic_coracao"
+            app:tint="@color/vermelho" />
+
+        <ImageView
+            android:id="@+id/imgVida2"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_marginStart="4dp"
+            android:contentDescription="@string/desc_vida"
+            android:src="@drawable/ic_coracao"
+            app:tint="@color/vermelho" />
+
+        <ImageView
+            android:id="@+id/imgVida3"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_marginStart="4dp"
+            android:contentDescription="@string/desc_vida"
+            android:src="@drawable/ic_coracao"
+            app:tint="@color/vermelho" />
+    </LinearLayout>
+
+    <!-- Linha 2: cronômetro -->
+    <LinearLayout
+        android:id="@+id/painelTempo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="18dp"
+        android:layout_marginTop="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/painelPontos">
+
+        <ImageView
+            android:id="@+id/imgCronometro"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_cronometro"
+            app:tint="@color/texto_principal" />
+
+        <TextView
+            android:id="@+id/txtTempo"
+            android:layout_width="54dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:fontFamily="sans-serif-black"
+            android:text="0:45"
+            android:textColor="@color/texto_principal"
+            android:textSize="19sp"
+            tools:ignore="HardcodedText" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/barraTempo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:max="1000"
+            android:progress="1000"
+            app:indicatorColor="@color/amarelo_estrela"
+            app:trackColor="#26FFFFFF"
+            app:trackCornerRadius="5dp"
+            app:trackThickness="10dp" />
+    </LinearLayout>
+
+    <!-- Linha 3: nível, multiplicador e dificuldade -->
+    <LinearLayout
+        android:id="@+id/painelChips"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/painelTempo">
+
+        <TextView
+            android:id="@+id/txtNivel"
+            style="@style/Chip.Hud"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:drawableStartCompat="@drawable/ic_nivel"
+            app:drawableTint="@color/verde"
+            tools:text="Nível 1" />
+
+        <TextView
+            android:id="@+id/txtMultiplicador"
+            style="@style/Chip.Hud"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            app:drawableStartCompat="@drawable/ic_raio"
+            app:drawableTint="@color/amarelo_estrela"
+            tools:text="x1" />
+
+        <TextView
+            android:id="@+id/txtDificuldade"
+            style="@style/Chip.Hud"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:textColor="@color/texto_secundario"
+            tools:text="Normal" />
+    </LinearLayout>
+
+    <!-- A grade 4x4: as casas são criadas no código (JogoActivity.montarGrade) -->
+    <GridLayout
+        android:id="@+id/grade"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="12dp"
+        android:clipChildren="false"
+        android:columnCount="4"
+        android:rowCount="4"
+        app:layout_constraintBottom_toTopOf="@id/painelLegenda"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/painelChips" />
+
+    <!-- Legenda dos itens -->
+    <LinearLayout
+        android:id="@+id/painelLegenda"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="14dp"
+        android:background="@drawable/bg_chip_hud"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="6dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_item_estrela" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:text="@string/jogo_legenda_estrela"
+            android:textColor="@color/texto_principal"
+            android:textSize="12sp" />
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="12dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_item_estrela_dourada" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:text="@string/jogo_legenda_dourada"
+            android:textColor="@color/texto_principal"
+            android:textSize="12sp" />
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="12dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_item_relogio" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:text="@string/jogo_legenda_relogio"
+            android:textColor="@color/texto_principal"
+            android:textSize="12sp" />
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="12dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_item_meteoro" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:text="@string/jogo_legenda_meteoro"
+            android:textColor="@color/vermelho"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Camadas de efeito (não recebem toques) -->
+    <View
+        android:id="@+id/flashDano"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:alpha="0"
+        android:background="@color/vermelho_flash"
+        android:clickable="false"
+        android:focusable="false"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/txtContagem"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-black"
+        android:shadowColor="#CC000000"
+        android:shadowRadius="20"
+        android:textColor="@color/amarelo_estrela"
+        android:textSize="110sp"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="@id/grade"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/grade"
+        tools:text="3"
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/txtBanner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-black"
+        android:letterSpacing="0.1"
+        android:shadowColor="#CC000000"
+        android:shadowRadius="18"
+        android:textColor="@color/verde"
+        android:textSize="40sp"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="@id/grade"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/grade"
+        tools:text="NÍVEL 2" />
+</androidx.constraintlayout.widget.ConstraintLayout>

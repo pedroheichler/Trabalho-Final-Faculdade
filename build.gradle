@@ -1,0 +1,4 @@
+// Arquivo de build do projeto (raiz). As configurações do app ficam em app/build.gradle.
+plugins {
+    id 'com.android.application' version '8.11.1' apply false
+}

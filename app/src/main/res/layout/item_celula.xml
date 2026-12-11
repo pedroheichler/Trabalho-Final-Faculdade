@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Uma casa da grade do jogo. Inflada 16 vezes pela JogoActivity. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="0dp"
+    android:background="@drawable/bg_celula"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:focusable="true">
+
+    <!-- "Flash" colorido ao acertar ou errar -->
+    <View
+        android:id="@+id/brilho"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:background="@drawable/bg_celula_brilho" />
+
+    <!-- Anel que se esvazia mostrando quanto tempo falta para o item sumir -->
+    <br.com.cacaestrelas.ui.AnelTempoView
+        android:id="@+id/anel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="5dp"
+        android:visibility="invisible" />
+
+    <ImageView
+        android:id="@+id/imgItem"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="12dp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
+        android:visibility="invisible" />
+
+    <!-- Pontos que "flutuam" para cima após o toque -->
+    <TextView
+        android:id="@+id/txtFlutuante"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:fontFamily="sans-serif-black"
+        android:gravity="center"
+        android:shadowColor="#DD000000"
+        android:shadowRadius="8"
+        android:textSize="20sp"
+        android:visibility="invisible" />
+</FrameLayout>

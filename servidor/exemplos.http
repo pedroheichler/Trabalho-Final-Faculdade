@@ -1,0 +1,41 @@
+### Requisições de exemplo do WebService do Caça-Estrelas.
+### Abra este arquivo no Android Studio / IntelliJ (HTTP Client) ou no VS Code (extensão REST Client)
+### e clique em "Run" ao lado de cada requisição. O servidor precisa estar rodando.
+
+### Situação do servidor
+GET http://localhost:8080/api/status
+Accept: application/json
+
+### Registrar uma partida (o mesmo JSON que o app envia ao fim de cada partida)
+POST http://localhost:8080/api/partidas
+Content-Type: application/json
+
+{
+  "id": "exemplo-0001",
+  "jogador": "Professor",
+  "data": "2026-12-11T14:30:00-03:00",
+  "pontuacao": 420,
+  "duracaoSegundos": 45,
+  "novoRecorde": true,
+  "dificuldade": "NORMAL",
+  "acertos": 31,
+  "erros": 1
+}
+
+### As 10 partidas mais recentes
+GET http://localhost:8080/api/partidas?ordem=recentes&limite=10
+Accept: application/json
+
+### As 10 maiores pontuações
+GET http://localhost:8080/api/partidas?ordem=pontuacao&limite=10
+Accept: application/json
+
+### Exemplo de erro de validação (400): falta a pontuação
+POST http://localhost:8080/api/partidas
+Content-Type: application/json
+
+{
+  "jogador": "Teste",
+  "duracaoSegundos": 45,
+  "novoRecorde": false
+}

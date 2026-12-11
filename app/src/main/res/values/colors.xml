@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Céu noturno -->
+    <color name="espaco_topo">#FF0B1026</color>
+    <color name="espaco_meio">#FF141A45</color>
+    <color name="espaco_base">#FF2A1B4D</color>
+
+    <!-- Superfícies (cartões, diálogos) -->
+    <color name="superficie">#FF1A2050</color>
+    <color name="superficie_alta">#FF232A63</color>
+    <color name="superficie_mais_alta">#FF2C3474</color>
+    <color name="contorno">#FF3D4590</color>
+    <color name="celula_fundo">#1FFFFFFF</color>
+    <color name="celula_borda">#33FFFFFF</color>
+
+    <!-- Identidade -->
+    <color name="amarelo_estrela">#FFFFC83D</color>
+    <color name="amarelo_claro">#FFFFF59D</color>
+    <color name="texto_sobre_amarelo">#FF2B1D00</color>
+    <color name="laranja_dourada">#FFFF9100</color>
+    <color name="ciano">#FF4DD0E1</color>
+    <color name="verde">#FF69F0AE</color>
+    <color name="vermelho">#FFFF5370</color>
+    <color name="vermelho_flash">#FFFF1744</color>
+
+    <!-- Texto -->
+    <color name="texto_principal">#FFFFFFFF</color>
+    <color name="texto_secundario">#FFB8BEE8</color>
+    <color name="texto_apagado">#FF7C84BF</color>
+
+    <!-- Medalhas do histórico -->
+    <color name="ouro">#FFFFD54F</color>
+    <color name="prata">#FFCFD8DC</color>
+    <color name="bronze">#FFE0A36B</color>
+    <color name="ouro_fundo">#33FFD54F</color>
+    <color name="prata_fundo">#26CFD8DC</color>
+    <color name="bronze_fundo">#26E0A36B</color>
+
+    <!-- Métodos HTTP no monitor de chamadas -->
+    <color name="http_get">#FF69F0AE</color>
+    <color name="http_post">#FFFFB74D</color>
+</resources>

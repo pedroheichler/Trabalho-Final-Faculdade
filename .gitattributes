@@ -1,0 +1,8 @@
+# Finais de linha corretos em qualquer sistema
+* text=auto
+*.bat text eol=crlf
+*.sh text eol=lf
+gradlew text eol=lf
+*.jar binary
+*.wav binary
+*.png binary

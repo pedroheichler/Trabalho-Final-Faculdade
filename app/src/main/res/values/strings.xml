@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Caça-Estrelas</string>
+
+    <!-- Tela inicial -->
+    <string name="inicio_titulo">CAÇA-ESTRELAS</string>
+    <string name="inicio_subtitulo">Toque nas estrelas, desvie dos meteoros!</string>
+    <string name="inicio_recorde">Seu recorde</string>
+    <string name="inicio_recorde_data">Conquistado em %1$s</string>
+    <string name="inicio_recorde_vazio">Jogue a primeira partida para marcar um recorde</string>
+    <string name="inicio_jogador">Jogador</string>
+    <string name="inicio_sem_apelido">Escolha um apelido</string>
+    <string name="inicio_dificuldade">Dificuldade</string>
+    <string name="inicio_jogar">Jogar</string>
+    <string name="inicio_historico">Histórico de Jogadas</string>
+    <string name="inicio_como_jogar">Como jogar</string>
+    <string name="inicio_servidor_verificando">Verificando o servidor…</string>
+    <string name="inicio_servidor_online">Servidor online</string>
+    <string name="inicio_servidor_offline">Servidor offline: o jogo funciona normalmente e o recorde fica salvo no aparelho</string>
+    <plurals name="inicio_pendentes">
+        <item quantity="one">%d partida aguardando envio ao servidor</item>
+        <item quantity="other">%d partidas aguardando envio ao servidor</item>
+    </plurals>
+    <plurals name="inicio_pendentes_enviadas">
+        <item quantity="one">%d partida pendente foi enviada ao servidor</item>
+        <item quantity="other">%d partidas pendentes foram enviadas ao servidor</item>
+    </plurals>
+
+    <string name="dificuldade_facil">Fácil</string>
+    <string name="dificuldade_normal">Normal</string>
+    <string name="dificuldade_dificil">Difícil</string>
+
+    <!-- Descrições de acessibilidade -->
+    <string name="desc_logo">Estrela, símbolo do jogo</string>
+    <string name="desc_avatar">Foto do jogador. Toque para tirar uma nova foto</string>
+    <string name="desc_editar_apelido">Editar apelido</string>
+    <string name="desc_som">Ligar ou desligar o som</string>
+    <string name="desc_servidor">Configurar o endereço do servidor</string>
+    <string name="desc_pausar">Pausar a partida</string>
+    <string name="desc_vida">Vida</string>
+    <string name="desc_celula">Casa %1$d do céu</string>
+
+    <!-- Apelido -->
+    <string name="apelido_titulo">Qual é o seu apelido?</string>
+    <string name="apelido_mensagem">Ele identifica suas partidas no histórico do servidor.</string>
+    <string name="apelido_dica">Apelido (2 a 20 letras)</string>
+    <string name="apelido_invalido">O apelido deve ter de 2 a 20 caracteres</string>
+    <string name="apelido_salvar">Salvar</string>
+
+    <!-- Servidor -->
+    <string name="servidor_titulo">Endereço do WebService</string>
+    <string name="servidor_mensagem">No emulador, use http://10.0.2.2:8080 (o próprio computador). No celular, use o IP do computador na mesma rede Wi-Fi, por exemplo http://192.168.0.10:8080.</string>
+    <string name="servidor_dica">URL do servidor</string>
+    <string name="servidor_invalido">Informe um endereço começando com http:// ou https://</string>
+    <string name="servidor_testar">Testar</string>
+    <string name="servidor_padrao">Padrão no emulador: %1$s</string>
+    <string name="servidor_testando">Testando conexão…</string>
+    <string name="servidor_ok">Conectado! Partidas registradas no servidor: %1$d.</string>
+    <string name="servidor_falha">Falhou: %1$s</string>
+
+    <!-- Como jogar -->
+    <string name="como_jogar_titulo">Como jogar</string>
+    <string name="como_jogar_estrela">Estrela: +10 pontos</string>
+    <string name="como_jogar_dourada">Estrela dourada: +30 pontos</string>
+    <string name="como_jogar_relogio">Relógio: +3 segundos (até +30 s por partida)</string>
+    <string name="como_jogar_meteoro">Meteoro: −15 pontos e −1 vida</string>
+    <string name="como_jogar_regras">• A partida dura 45 segundos e você tem 3 vidas.\n• Toque rápido (em até meio segundo) e ganhe +5 de bônus.\n• A cada 5 acertos seguidos o multiplicador sobe: x2, x3, x4.\n• Deixar uma estrela sumir ou tocar num meteoro zera o combo.\n• A cada 150 pontos você sobe de nível e tudo fica mais rápido.\n• O jogo acaba quando o tempo zera ou as vidas terminam.</string>
+    <string name="entendi">Entendi!</string>
+
+    <!-- Tela do jogo -->
+    <string name="jogo_pontos">Pontos</string>
+    <string name="jogo_nivel">Nível %1$d</string>
+    <string name="jogo_multiplicador">x%1$d</string>
+    <string name="jogo_vai">VAI!</string>
+    <string name="jogo_subiu_nivel">NÍVEL %1$d</string>
+    <string name="jogo_combo">COMBO x%1$d</string>
+    <string name="jogo_ganho">+%1$d</string>
+    <string name="jogo_rapido">RÁPIDO!</string>
+    <string name="jogo_perdeu">✕</string>
+    <string name="jogo_perda">−%1$d</string>
+    <string name="jogo_bonus_tempo">+%1$ds</string>
+    <string name="jogo_legenda_estrela">+10</string>
+    <string name="jogo_legenda_dourada">+30</string>
+    <string name="jogo_legenda_relogio">+3s</string>
+    <string name="jogo_legenda_meteoro">−1 vida</string>
+
+    <!-- Pausa / desistência -->
+    <string name="pausa_titulo">Jogo pausado</string>
+    <string name="pausa_mensagem">Pontuação atual: %1$d. Se desistir agora, esta partida não será registrada.</string>
+    <string name="pausa_continuar">Continuar</string>
+    <string name="pausa_desistir">Desistir</string>
+
+    <!-- Fim de partida -->
+    <string name="fim_titulo">Fim de jogo!</string>
+    <string name="fim_titulo_recorde">Novo recorde!</string>
+    <string name="fim_motivo_tempo">O tempo acabou.</string>
+    <string name="fim_motivo_vidas">Suas vidas acabaram.</string>
+    <string name="fim_pontos">pontos</string>
+    <string name="fim_acertos">Acertos</string>
+    <string name="fim_erros">Meteoros</string>
+    <string name="fim_perdidas">Estrelas perdidas</string>
+    <string name="fim_combo">Maior combo</string>
+    <string name="fim_nivel">Nível alcançado</string>
+    <string name="fim_duracao">Duração</string>
+    <string name="fim_reacao">Reação média</string>
+    <string name="fim_reacao_valor">%1$d ms</string>
+    <!-- A pontuação é sempre múltipla de 5 (nunca 1), então "pontos" fica sempre no plural. -->
+    <string name="fim_recorde_atual" tools:ignore="PluralsCandidate">Recorde: %1$d pontos</string>
+    <string name="fim_enviando">Registrando a partida no servidor…</string>
+    <string name="fim_enviado">Partida registrada no servidor</string>
+    <string name="fim_pendente">Sem conexão com o servidor. A partida ficou guardada e será enviada automaticamente depois.</string>
+    <string name="fim_recusado">O servidor recusou a partida: %1$s</string>
+    <string name="fim_jogar_novamente">Jogar novamente</string>
+    <string name="fim_tela_inicial">Tela inicial</string>
+
+    <!-- Histórico -->
+    <string name="historico_titulo">Histórico de Jogadas</string>
+    <string name="historico_aba_recentes">Recentes</string>
+    <string name="historico_aba_melhores">Top 10</string>
+    <string name="historico_descricao_recentes">As 10 partidas mais recentes. As 3 maiores pontuações da lista ganham medalha.</string>
+    <string name="historico_descricao_melhores">As 10 maiores pontuações já registradas no servidor.</string>
+    <string name="historico_carregando">Consultando o servidor…</string>
+    <string name="historico_vazio_titulo">Nenhuma partida registrada</string>
+    <string name="historico_vazio_mensagem">Jogue uma partida: ao terminar, ela é enviada ao servidor e aparece aqui.</string>
+    <string name="historico_erro_titulo">Não foi possível consultar o servidor</string>
+    <string name="historico_tentar_novamente">Tentar novamente</string>
+    <string name="historico_menu_http">Chamadas HTTP</string>
+    <string name="historico_menu_atualizar">Atualizar</string>
+    <string name="historico_pontos">pts</string>
+    <string name="historico_voce">você</string>
+    <string name="historico_novo_recorde">Novo recorde</string>
+    <string name="historico_detalhes">%1$s · %2$s · %3$s</string>
+    <plurals name="historico_acertos">
+        <item quantity="one">%d acerto</item>
+        <item quantity="other">%d acertos</item>
+    </plurals>
+    <string name="historico_nenhum_acerto">nenhum acerto</string>
+    <string name="historico_posicao">%1$dº</string>
+    <string name="historico_sem_medalha">★</string>
+    <string name="historico_medalha_ouro">1ª maior</string>
+    <string name="historico_medalha_prata">2ª maior</string>
+    <string name="historico_medalha_bronze">3ª maior</string>
+
+    <!-- Monitor de chamadas HTTP -->
+    <string name="http_titulo">Chamadas HTTP</string>
+    <string name="http_vazio">Nenhuma chamada HTTP feita ainda.\nJogue uma partida ou abra o histórico.</string>
+    <string name="http_limpar">Limpar</string>
+    <string name="http_enviado">JSON enviado</string>
+    <string name="http_recebido">JSON recebido</string>
+    <string name="http_sem_resposta">Sem resposta</string>
+    <string name="http_detalhe_tempo">%1$s · %2$d ms</string>
+
+    <!-- Erros de rede (mostrados ao usuário) -->
+    <string name="erro_conexao">Não foi possível conectar ao servidor. Verifique se ele está ligado e se o endereço está correto.</string>
+    <string name="erro_tempo_esgotado">O servidor demorou demais para responder.</string>
+    <string name="erro_json">O servidor respondeu com um JSON inválido.</string>
+    <string name="erro_http">O servidor respondeu com o código HTTP %1$d.</string>
+
+    <!-- Câmera -->
+    <string name="camera_indisponivel">Nenhum app de câmera disponível neste aparelho</string>
+    <string name="camera_foto_salva">Foto do perfil atualizada!</string>
+    <string name="camera_erro_salvar">Não foi possível salvar a foto</string>
+
+    <string name="som_ligado">Som ligado</string>
+    <string name="som_desligado">Som desligado</string>
+    <string name="cancelar">Cancelar</string>
+</resources>

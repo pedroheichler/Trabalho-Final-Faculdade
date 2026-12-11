@@ -207,6 +207,12 @@ Resposta `201 Created`: a mesma partida, mais o horário em que o servidor a rec
   duplica a partida.
 - Dados inválidos recebem `400` com uma mensagem, por exemplo:
   `{"erro": "'pontuacao' é obrigatório e deve ser um número inteiro maior ou igual a 0"}`.
+- Corpos acima de 16 KB recebem `413`, e JSON com mais de 32 níveis de aninhamento recebe `400`.
+  Uma partida tem menos de 1 KB, então esses limites só barram envios abusivos.
+- **Limitação conhecida:** o servidor não tem autenticação. Qualquer cliente que alcance a porta
+  8080 pode registrar uma partida com a pontuação que quiser. Para um ranking público, seria
+  preciso um token por jogador e uma validação da pontuação no servidor. Para aceitar só este
+  computador e o emulador, rode com `--local`.
 
 ### GET /api/partidas
 

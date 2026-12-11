@@ -1,7 +1,6 @@
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -57,6 +56,8 @@ public class ServidorPartidas {
     private static final Path ARQUIVO_DADOS = Paths.get("dados", "partidas.json");
     private static final int LIMITE_PADRAO = 10;
     private static final int LIMITE_MAXIMO = 100;
+    /** Uma partida em JSON tem menos de 1 KB; corpos acima disso são recusados com 413. */
+    private static final int TAMANHO_MAXIMO_CORPO = 16 * 1024;
     private static final List<String> DIFICULDADES = List.of("FACIL", "NORMAL", "DIFICIL");
     private static final DateTimeFormatter HORA_LOG = DateTimeFormatter.ofPattern("HH:mm:ss");
 
@@ -89,7 +90,12 @@ public class ServidorPartidas {
         URI uri = troca.getRequestURI();
         String caminho = uri.getPath().replaceAll("/+$", "");
         String corpo = lerCorpo(troca.getRequestBody());
-        log("<- " + metodo + " " + uri + (corpo.isEmpty() ? "" : "\n   " + corpo));
+        if (corpo == null) {
+            log("<- " + metodo + " " + uri + "  (corpo acima de " + TAMANHO_MAXIMO_CORPO / 1024 + " KB, recusado)");
+            responderErro(troca, 413, "O corpo da requisição passa do limite de " + TAMANHO_MAXIMO_CORPO / 1024 + " KB");
+            return;
+        }
+        log("<- " + metodo + " " + uri + (corpo.isEmpty() ? "" : "\n   " + paraLog(corpo)));
 
         try {
             if (caminho.isEmpty() || caminho.equals("/api")) {
@@ -354,10 +360,14 @@ public class ServidorPartidas {
 
     // ================================================================== HTTP
 
+    /** Lê o corpo da requisição. Devolve {@code null} se ele passar de {@link #TAMANHO_MAXIMO_CORPO}. */
     private static String lerCorpo(InputStream entrada) throws IOException {
-        try (InputStream in = entrada; ByteArrayOutputStream buffer = new ByteArrayOutputStream()) {
-            in.transferTo(buffer);
-            return buffer.toString(StandardCharsets.UTF_8).trim();
+        try (InputStream in = entrada) {
+            byte[] bytes = in.readNBytes(TAMANHO_MAXIMO_CORPO + 1);
+            if (bytes.length > TAMANHO_MAXIMO_CORPO) {
+                return null;
+            }
+            return new String(bytes, StandardCharsets.UTF_8).trim();
         }
     }
 
@@ -386,6 +396,15 @@ public class ServidorPartidas {
 
     private static String agoraIso() {
         return OffsetDateTime.now().truncatedTo(ChronoUnit.SECONDS).toString();
+    }
+
+    /**
+     * Prepara um texto vindo do cliente para o console: troca quebras de linha e outros caracteres
+     * de controle por espaço (assim ninguém forja linhas falsas no log) e corta textos longos.
+     */
+    private static String paraLog(String texto) {
+        String limpo = texto.replaceAll("\\p{Cntrl}+", " ");
+        return limpo.length() > 2000 ? limpo.substring(0, 2000) + "…" : limpo;
     }
 
     private static void log(String mensagem) {
@@ -441,8 +460,12 @@ public class ServidorPartidas {
      */
     static final class Json {
 
+        /** Uma partida tem só 1 nível; o limite evita estouro de pilha com algo como [[[[…]]]]. */
+        private static final int PROFUNDIDADE_MAXIMA = 32;
+
         private final String texto;
         private int pos;
+        private int profundidade;
 
         private Json(String texto) {
             this.texto = texto;
@@ -466,9 +489,13 @@ public class ServidorPartidas {
             char c = texto.charAt(pos);
             switch (c) {
                 case '{':
-                    return objeto();
                 case '[':
-                    return lista();
+                    if (++profundidade > PROFUNDIDADE_MAXIMA) {
+                        throw erro("JSON aninhado demais (máximo de " + PROFUNDIDADE_MAXIMA + " níveis)");
+                    }
+                    Object composto = c == '{' ? objeto() : lista();
+                    profundidade--;
+                    return composto;
                 case '"':
                     return textoEntreAspas();
                 case 't':
